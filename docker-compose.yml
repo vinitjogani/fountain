@@ -1,6 +1,6 @@
 # Deployed by Dokploy at https://fountain.vj.ms on every push to main.
 services:
-  web:
+  fountain:   # unique on the shared proxy network, unlike "web"
     build: .
     restart: unless-stopped
     expose:
