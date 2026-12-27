@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "name": "Fountain handwriting sheet",
   "units": "mm",
   "pageSizes": {
@@ -14,14 +14,16 @@
   },
   "margin": 12,
   "columns": 7,
-  "printColor": "#8ccfcb",
-  "labelColor": "#6fb9b4",
+  "printColor": "#a4dded",
+  "baselineColor": "#74c3da",
+  "bandColor": "#e4f5fb",
+  "labelColor": "#5fb0ca",
   "fiducial": {
     "shape": "ring",
     "outerDiameter": 6,
     "innerDiameter": 2,
     "color": "#000000",
-    "note": "One at each corner of the content area (page margin corners)."
+    "note": "One centred on each corner of the page margin. The only black marks on the page."
   },
   "cell": {
     "guides": {
@@ -34,11 +36,36 @@
       "xHeight": "dashed",
       "baseline": "solid"
     },
+    "band": {
+      "from": 0.46,
+      "to": 0.76,
+      "note": "Pale tint between x-height and baseline."
+    },
     "label": {
       "position": "top-left",
       "font": "sans-serif",
-      "note": "Printed reference character; not ink."
+      "maxHeightFraction": 0.18,
+      "note": "Printed reference character, sometimes followed by its name; not ink."
     }
+  },
+  "names": {
+    "0": "zero",
+    "1": "one",
+    "I": "capital i",
+    "O": "capital o",
+    "l": "small L",
+    ".": "full stop",
+    ",": "comma",
+    ";": "semicolon",
+    ":": "colon",
+    "'": "apostrophe",
+    "\"": "quotes",
+    "-": "hyphen",
+    "_": "underscore",
+    "~": "tilde",
+    "^": "caret",
+    "|": "bar",
+    "`": "backtick"
   },
   "pages": [
     {
@@ -54,7 +81,7 @@
         "xyz0123",
         "456789"
       ],
-      "note": "Rows are filled left to right, top to bottom. The last cell of the last row is intentionally empty."
+      "note": "Rows are filled left to right, top to bottom. The last cell of the last row is intentionally not for writing."
     },
     {
       "title": "Punctuation and symbols",
@@ -71,5 +98,75 @@
         "note": "Free writing on ruled lines. Use it to measure natural letter spacing, word spacing and rhythm."
       }
     }
-  ]
+  ],
+  "geometry": {
+    "letter": {
+      "fiducialCentres": [
+        [
+          12,
+          12
+        ],
+        [
+          203.9,
+          12
+        ],
+        [
+          12,
+          267.4
+        ],
+        [
+          203.9,
+          267.4
+        ]
+      ],
+      "grid": {
+        "x": 12,
+        "y": 42,
+        "cellWidth": 25.7,
+        "cellHeight": 22.71,
+        "gap": 2
+      },
+      "sentence": {
+        "x": 12,
+        "y": 178.56,
+        "width": 191.9,
+        "lineHeight": 26.61,
+        "gap": 2
+      }
+    },
+    "a4": {
+      "fiducialCentres": [
+        [
+          12,
+          12
+        ],
+        [
+          198,
+          12
+        ],
+        [
+          12,
+          285
+        ],
+        [
+          198,
+          285
+        ]
+      ],
+      "grid": {
+        "x": 12,
+        "y": 42,
+        "cellWidth": 24.86,
+        "cellHeight": 24.67,
+        "gap": 2
+      },
+      "sentence": {
+        "x": 12,
+        "y": 188.33,
+        "width": 186,
+        "lineHeight": 29.22,
+        "gap": 2
+      }
+    }
+  }
 }

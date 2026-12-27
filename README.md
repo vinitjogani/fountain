@@ -15,12 +15,18 @@ Fountain is a static landing page plus two downloadable assets:
   normalise, space, kern and compile a font from photos of the sheet. It carries a reference
   describing the sheet, plus the same layout manifest. Source lives in `skill/`.
 
-## Typography
+## Design
 
-The page is set in **Spectral** with **IBM Plex Mono** for labels, both self-hosted from
-`fonts/` so there is no third-party request at runtime. The accent voice — the wordmark,
-the specimen, the step numerals and the sample words — is **Vinit Hand Natural**, a font
-made from one handwritten alphabet sheet with exactly this process.
+Ultramarine ink on white paper, with the red sheen that good blue inks have, and the pale
+non-photo blue that the sheet itself is printed in. The UI is set in **Familjen Grotesk**; the
+handwriting is **Vinit Hand Natural**, a font made from one handwritten alphabet sheet with
+exactly this process. Everything is self-hosted, so there is no third-party request at runtime.
+
+- **The hero pen** (`pen.js`, three.js) writes any word a visitor types. `data/glyphs.js` holds
+  each glyph's outline plus a centreline recovered from it; the pen follows the centreline and
+  the ink is clipped to the outline, so the result is exactly the font.
+- **How it works** (`main.js`, GSAP ScrollTrigger) follows one sheet from blank to typed.
+- With reduced motion the page is static, and without WebGL the hero word is plain text.
 
 ## Run it locally
 
@@ -38,18 +44,25 @@ The PDFs, the layout manifest and the skill zip are generated from `grid/` and `
 npm install        # playwright, for rendering the PDFs
 npm run build      # writes into downloads/ and skill/.../references/
 npm run screenshots
+npm run glyphs     # data/glyphs.js, after changing the handwriting font (needs Python, see the script)
+npm run vendor     # vendor/, after bumping three or gsap
 ```
 
 `grid/layout.js` is the single source of truth for the sheet: the printable page, the JSON
-manifest and the skill's `references/fountain-grid.md` all follow it.
+manifest and the skill's `references/fountain-grid.md` all follow it. It also publishes the
+exact position of every box in millimetres, per paper size, under `geometry`.
 
 ## Layout
 
 ```
 index.html, styles.css, main.js   the landing page
+pen.js                            the hero: 3D pen and ink
+data/                             glyph outlines and centrelines, generated
+images/                           sheet previews, generated
+vendor/                           three.js (trimmed) and GSAP
 grid/                             printable sheet (layout.js is the source of truth)
 skill/handwriting-to-font/        the skill, zipped into downloads/ by the build
-fonts/                            Vinit Hand Natural, Spectral, IBM Plex Mono
+fonts/                            Vinit Hand Natural, Familjen Grotesk
 downloads/                        generated assets shipped with the site
 scripts/                          build and screenshot helpers
 ```

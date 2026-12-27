@@ -6,7 +6,7 @@ description: "Build a real TTF/OTF from photographed handwriting samples: segmen
 # Handwriting → font
 
 > **Fountain sheets.** If the sample was written on a Fountain sheet (a 7-column grid with
-> four black corner rings and teal guides), read `references/fountain-grid.md` first: it gives
+> four black corner rings and pale blue guides), read `references/fountain-grid.md` first: it gives
 > the exact cell → character map, guide positions and print colours, so segmentation
 > becomes a lookup instead of a guess.
 
