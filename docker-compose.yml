@@ -1,0 +1,7 @@
+# Deployed by Dokploy at https://fountain.vj.ms on every push to main.
+services:
+  web:
+    build: .
+    restart: unless-stopped
+    expose:
+      - "80"
