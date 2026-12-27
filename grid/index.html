@@ -6,116 +6,116 @@
 <title>Fountain handwriting sheet</title>
 <style>
   @font-face {
-    font-family: "Vinit Hand Natural";
-    src: url("../fonts/VinitHandNatural-Regular.woff2") format("woff2"),
-         url("../fonts/VinitHandNatural-Regular.ttf") format("truetype");
-    font-display: swap;
+    font-family: "Vinit Hand Natural"; font-display: swap;
+    src: url("../fonts/VinitHandNatural-Regular.woff2") format("woff2"), url("../fonts/VinitHandNatural-Regular.ttf") format("truetype");
   }
-  :root {
-    --page-w: 215.9mm; --page-h: 279.4mm; --margin: 12mm;
-    --print: #8ccfcb; --label: #6fb9b4; --ink: #143f4a; --soft: #5b8b90;
-    --sans: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
-  }
-  html[data-size="a4"] { --page-w: 210mm; --page-h: 297mm; }
+  @font-face { font-family: "Familjen Grotesk"; font-weight: 400 700; src: url("../fonts/familjen-grotesk-latin.woff2") format("woff2"); }
+  :root { --ink: #1c24c9; --deep: #0c0f4a; --hand: "Vinit Hand Natural", cursive; }
   * { box-sizing: border-box; }
-  html, body { margin: 0; background: #e6f2f4; color: var(--ink); font-family: var(--sans); }
-  .toolbar { position: sticky; top: 0; z-index: 2; display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
-    padding: 10px 16px; background: #fff; border-bottom: 1px solid #cfe3e5; font-size: 14px; }
-  .toolbar a, .toolbar button { font: inherit; color: var(--ink); background: #e1f3f1; border: 1px solid #a9d8d4;
-    border-radius: 999px; padding: 6px 14px; text-decoration: none; cursor: pointer; }
-  .toolbar .brand { font-family: "Vinit Hand Natural", cursive; font-size: 22px; margin-right: auto; }
-  .sheet { padding: 24px 0; display: flex; flex-direction: column; gap: 24px; align-items: center; }
-  .page { position: relative; width: var(--page-w); height: var(--page-h); padding: var(--margin);
-    background: #fff; box-shadow: 0 10px 30px rgba(20, 63, 74, .12); display: flex; flex-direction: column;
-    break-after: page; page-break-after: always; overflow: hidden; }
-  .page:last-child { break-after: auto; page-break-after: auto; }
-  .fid { position: absolute; width: 6mm; height: 6mm; border-radius: 50%; background: #000; }
-  .fid::after { content: ""; position: absolute; inset: 2mm; border-radius: 50%; background: #fff; }
-  .fid.tl { top: calc(var(--margin) - 3mm); left: calc(var(--margin) - 3mm); }
-  .fid.tr { top: calc(var(--margin) - 3mm); right: calc(var(--margin) - 3mm); }
-  .fid.bl { bottom: calc(var(--margin) - 3mm); left: calc(var(--margin) - 3mm); }
-  .fid.br { bottom: calc(var(--margin) - 3mm); right: calc(var(--margin) - 3mm); }
-  header { display: flex; align-items: baseline; gap: 4mm; margin: 2mm 0 2mm; padding: 0 5mm; color: var(--label); }
-  header .wordmark { font-family: "Vinit Hand Natural", cursive; font-size: 9mm; color: var(--print); line-height: 1; }
-  header .meta { font-size: 3.2mm; letter-spacing: .02em; }
-  header .meta b { font-weight: 600; }
-  .instructions { font-size: 3.1mm; color: var(--label); margin: 0 0 3mm; line-height: 1.4; }
-  .grid { display: grid; grid-template-columns: repeat(7, 1fr); grid-auto-rows: 1fr; gap: 0;
-    border: .4mm solid var(--print); flex: 1; }
-  .grid.fixed { flex: 0 0 auto; grid-auto-rows: 25mm; }
-  .cell { position: relative; border: .25mm solid var(--print); }
-  .cell .label { position: absolute; top: 1mm; left: 1.4mm; font-size: 3.6mm; line-height: 1; color: var(--label);
-    font-family: var(--sans); font-weight: 600; }
-  .cell .g { position: absolute; left: 0; right: 0; border-top: .25mm solid var(--print); }
-  .cell .g.cap { top: 20%; border-top-style: dotted; }
-  .cell .g.x { top: 46%; border-top-style: dashed; }
-  .cell .g.base { top: 76%; border-top-width: .35mm; }
-  .cell.empty { background: repeating-linear-gradient(45deg, transparent 0 2mm, rgba(140,207,203,.18) 2mm 2.4mm); }
-  .sentence { margin-top: 7mm; flex: 1; display: flex; flex-direction: column; }
-  .sentence .lines { flex: 1; display: flex; flex-direction: column; justify-content: flex-start; gap: 0; }
-  .sentence .prompt { font-family: "Vinit Hand Natural", cursive; font-size: 6.5mm; color: var(--print); margin: 0 0 1mm; }
-  .sentence .hint { font-size: 3mm; color: var(--label); margin: 0 0 3mm; }
-  .line { position: relative; height: 18mm; border-bottom: .35mm solid var(--print); }
-  .line::before { content: ""; position: absolute; left: 0; right: 0; top: 60%; border-top: .25mm dashed var(--print); }
-  footer { margin-top: auto; padding: 3mm 5mm 0; display: flex; justify-content: space-between; font-size: 2.9mm; color: var(--label); }
-  @media print {
-    html, body { background: #fff; }
-    .toolbar { display: none; }
-    .sheet { padding: 0; gap: 0; display: block; }
-    .page { box-shadow: none; margin: 0; }
-  }
-  @page { margin: 0; }
+  html, body { margin: 0; background: #dcf3fa; color: var(--deep); font-family: "Familjen Grotesk", "Helvetica Neue", Arial, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .toolbar { position: sticky; top: 0; z-index: 2; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding: 12px 20px; background: var(--ink); color: #fff; font-size: 16px; }
+  .toolbar a, .toolbar button { font: inherit; font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; color: #fff; background: none; border: 2px solid rgba(255,255,255,.45); border-radius: 10px; padding: 0 16px; text-decoration: none; cursor: pointer; }
+  .toolbar :hover { border-color: #fff; } .toolbar .brand:hover { border-color: transparent; }
+  .toolbar :focus-visible { outline: 3px solid #ff5747; outline-offset: 2px; }
+  .toolbar [aria-pressed=true] { background: #fff; color: var(--ink); }
+  .toolbar .print { background: #ff5747; border-color: #ff5747; color: var(--deep); }
+  .toolbar .brand { font: 400 28px/1 var(--hand); margin-right: auto; border: 0; padding: 0; }
+  .sheet { padding: 32px 16px; display: grid; gap: 32px; justify-content: safe center; overflow-x: auto; }
+
+  /* Everything on the page is placed in mm from geometry in layout.js. */
+  .page { position: relative; background: #fff; box-shadow: 0 24px 44px -18px rgba(12,15,74,.4); overflow: hidden; break-after: page; }
+  .page:last-child { break-after: auto; }
+  .page > *, .cell > *, .line > * { position: absolute; margin: 0; }
+  .fid { width: 6mm; height: 6mm; margin: -3mm 0 0 -3mm !important; border-radius: 50%; border: 2mm solid #000; background: #fff; }
+
+  .mark { left: 19mm; top: 11mm; font: 400 12.6mm/1 var(--hand); color: var(--ink); }
+  .title { left: 19.6mm; top: 27.6mm; font-size: 3.9mm; line-height: 1.3; }
+  .title b { display: block; font-weight: 600; }
+  .how { left: 80mm; top: 13mm; width: 64mm; padding: 0; list-style: none; font-size: 3.2mm; line-height: 1.32; }
+  .how li { margin-bottom: 1.5mm; } .how b { font-weight: 600; color: var(--ink); }
+  .demo { top: 10mm; width: 44mm; height: 27.5mm; }
+
+  .cell, .line { border: .25mm solid var(--rule); border-radius: 1.6mm; overflow: hidden; }
+  .band { left: 0; right: 0; background: var(--tint); }
+  .g { left: 0; right: 0; height: 0; border-top: .25mm solid var(--rule); }
+  .g.cap { border-top: .35mm dotted var(--rule); } .g.x { border-top-style: dashed; } .g.base { border-top: .4mm solid var(--base); }
+  .label { left: 1.5mm; top: .95mm; font-size: 3.5mm; line-height: 1; font-weight: 700; color: var(--label); white-space: nowrap; }
+  .label small { font-size: 2.35mm; font-weight: 500; margin-left: .9mm; }
+  .cell.done { border-style: dashed; display: grid; place-content: center; text-align: center; font: 400 4.6mm/1.25 var(--hand); color: var(--label); }
+  .prompt { left: 12mm; font: 400 8.2mm/1 var(--hand); color: var(--ink); }
+  .hint { font-size: 3.2mm; line-height: 1.3; width: 62mm; text-align: right; }
+  .foot { left: 19mm; right: 19mm; display: flex; justify-content: space-between; align-items: baseline; font-size: 3.1mm; line-height: 1; }
+  .foot .name { display: flex; align-items: baseline; gap: 2mm; font-weight: 600; color: var(--ink); } .foot .name i { width: 58mm; border-bottom: .3mm solid var(--ink); }
+  @media print { html, body { background: #fff; } .toolbar { display: none; } .sheet { display: block; padding: 0; overflow: visible; } .page { box-shadow: none; } }
 </style>
 <script src="layout.js"></script>
 </head>
 <body>
   <div class="toolbar">
-    <span class="brand">Fountain handwriting sheet</span>
+    <a class="brand" href="../">Fountain</a>
     <button type="button" data-size="letter">US Letter</button>
     <button type="button" data-size="a4">A4</button>
-    <button type="button" onclick="window.print()">Print</button>
-    <a href="../">Back to Fountain</a>
+    <button type="button" class="print" onclick="window.print()">Print</button>
   </div>
   <div class="sheet" id="sheet"></div>
 <script>
 (function () {
   var L = window.FountainLayout;
-  var params = new URLSearchParams(location.search);
-  var size = params.get("size") === "a4" ? "a4" : "letter";
-  document.documentElement.setAttribute("data-size", size);
-  var pageStyle = document.createElement("style");
-  pageStyle.textContent = "@page { size: " + (size === "a4" ? "A4" : "letter") + "; margin: 0; }";
-  document.head.appendChild(pageStyle);
+  var size = new URLSearchParams(location.search).get("size") === "a4" ? "a4" : "letter";
+  var P = L.pageSizes[size], geo = L.geometry[size], guides = L.cell.guides;
+  var style = document.createElement("style");
+  style.textContent = "@page { size: " + P.width + "mm " + P.height + "mm; margin: 0; } :root { --rule: " + L.printColor + "; --base: " + L.baselineColor +
+    "; --tint: " + L.bandColor + "; --label: " + L.labelColor + "; }";
+  document.head.appendChild(style);
   document.querySelectorAll(".toolbar [data-size]").forEach(function (b) {
-    b.addEventListener("click", function () { location.search = "?size=" + b.getAttribute("data-size"); });
-    if (b.getAttribute("data-size") === size) b.style.background = "#8ccfcb";
+    b.setAttribute("aria-pressed", b.dataset.size === size);
+    b.addEventListener("click", function () { location.search = "?size=" + b.dataset.size; });
   });
 
   function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function box(x, y, w, h) { return "left:" + x + "mm;top:" + y + "mm;width:" + w + "mm;height:" + h + "mm"; }
+  function pc(f) { return (f * 100) + "%"; }
+  var rules = '<i class="band" style="top:' + pc(guides.xHeight) + ';height:' + pc(guides.baseline - guides.xHeight) + '"></i>' +
+    '<i class="g cap" style="top:' + pc(guides.cap) + '"></i><i class="g x" style="top:' + pc(guides.xHeight) + '"></i><i class="g base" style="top:' + pc(guides.baseline) + '"></i>';
+
+  // A worked example: where tall letters, small letters and tails go.
+  // viewBox is the 44 x 27.5 mm block; the box is 24 mm high with the same guides.
+  function demo() {
+    var H = 24, y0 = 1.5, cap = y0 + H * guides.cap, x = y0 + H * guides.xHeight, base = y0 + H * guides.baseline;
+    var em = (base - cap) / 0.7;
+    function note(y, t) { return '<path d="M24.6 ' + y + 'H27.4" stroke="#1c24c9" stroke-width=".25"/><text x="28.2" y="' + (y + 0.95) + '" font-size="2.8" fill="#0c0f4a">' + t + '</text>'; }
+    return '<svg class="demo" style="left:' + (P.width - 12 - 7 - 44) + 'mm" viewBox="0 0 44 27.5" aria-hidden="true">' +
+      '<rect x=".2" y="' + y0 + '" width="23.6" height="' + H + '" rx="1.6" fill="#fff" stroke="' + L.printColor + '" stroke-width=".25"/>' +
+      '<rect x=".3" y="' + x + '" width="23.4" height="' + (base - x) + '" fill="' + L.bandColor + '"/>' +
+      '<path d="M.3 ' + cap + 'H23.7" stroke="' + L.printColor + '" stroke-width=".4" stroke-dasharray="0 1" stroke-linecap="round"/>' +
+      '<path d="M.3 ' + x + 'H23.7" stroke="' + L.printColor + '" stroke-width=".25" stroke-dasharray="1 .7"/>' +
+      '<path d="M.3 ' + base + 'H23.7" stroke="' + L.baselineColor + '" stroke-width=".4"/>' +
+      '<text x="2.4" y="' + base + '" font-family="Vinit Hand Natural" font-size="' + em + '" fill="#1c24c9">Ag</text>' +
+      note(cap, "tall letters") + note(x, "small letters") + note(base, "sit here") + note(y0 + H * 0.93, "tails hang") + '</svg>';
+  }
+
   var sheet = document.getElementById("sheet");
   L.pages.forEach(function (p, pi) {
-    var page = document.createElement("section");
-    page.className = "page";
-    var h = "";
-    h += '<i class="fid tl"></i><i class="fid tr"></i><i class="fid bl"></i><i class="fid br"></i>';
-    h += '<header><span class="wordmark">Fountain</span><span class="meta"><b>' + esc(p.title) + '</b> · sheet ' + (pi + 1) + ' of ' + L.pages.length + ' · print at 100 percent, no scaling</span></header>';
-    h += '<p class="instructions">Write one character in each box with a dark pen or a soft pencil. Letters sit on the solid line. Small letters reach the dashed line, tall letters and capitals reach the dotted line, and tails hang below. Write the way you naturally write, and leave the printed marks alone.</p>';
-    h += '<div class="grid' + (p.sentenceArea ? ' fixed' : '') + '">';
-    var total = p.rows.length * L.columns;
-    var seq = p.rows.join("");
-    for (var i = 0; i < total; i++) {
-      var ch = seq[i];
-      if (ch === undefined) { h += '<div class="cell empty"></div>'; continue; }
-      h += '<div class="cell"><span class="label">' + esc(ch) + '</span><i class="g cap"></i><i class="g x"></i><i class="g base"></i></div>';
+    var page = document.createElement("section"), g = geo.grid, h = "";
+    page.className = "page"; page.style.width = P.width + "mm"; page.style.height = P.height + "mm";
+    geo.fiducialCentres.forEach(function (c) { h += '<i class="fid" style="left:' + c[0] + 'mm;top:' + c[1] + 'mm"></i>'; });
+    h += '<div class="mark">Fountain</div><p class="title"><b>' + esc(p.title) + '</b>Sheet ' + (pi + 1) + ' of ' + L.pages.length + '</p>';
+    h += '<ul class="how"><li><b>One character per box,</b> in dark pen or pencil.</li><li><b>Write as you always do.</b> Neat is not the point.</li>' +
+      '<li><b>Printed at 100 percent,</b> corner rings left clear.</li></ul>' + demo();
+    var seq = Array.from(p.rows.join(""));
+    for (var i = 0; i < p.rows.length * L.columns; i++) {
+      var at = box(g.x + (i % L.columns) * (g.cellWidth + g.gap), g.y + Math.floor(i / L.columns) * (g.cellHeight + g.gap), g.cellWidth, g.cellHeight), ch = seq[i];
+      if (ch === undefined) { h += '<div class="cell done" style="' + at + '">sheet two<br>next</div>'; continue; }
+      h += '<div class="cell" style="' + at + '">' + rules + '<span class="label">' + esc(ch) + (L.names[ch] ? '<small>' + esc(L.names[ch]) + '</small>' : '') + '</span></div>';
     }
-    h += '</div>';
     if (p.sentenceArea) {
-      h += '<div class="sentence"><p class="prompt">' + esc(p.sentenceArea.prompt) + '</p>';
-      h += '<p class="hint">Anything at all. This helps your agent learn how your letters like to sit next to each other.</p>';
-      h += '<div class="lines">'; for (var j = 0; j < p.sentenceArea.lines; j++) h += '<div class="line"></div>'; h += '</div>';
-      h += '</div>';
+      var s = geo.sentence;
+      h += '<p class="prompt" style="top:' + (s.y - 11.6) + 'mm">' + esc(p.sentenceArea.prompt) + '</p>';
+      h += '<p class="hint" style="right:12mm;top:' + (s.y - 10.4) + 'mm">Anything at all. It shows your agent how your letters like to sit next to each other.</p>';
+      for (var j = 0; j < p.sentenceArea.lines; j++) h += '<div class="line" style="' + box(s.x, s.y + j * (s.lineHeight + s.gap), s.width, s.lineHeight) + '">' + rules + '</div>';
     }
-    h += '<footer><span>Photograph each sheet flat, in daylight, with all four corner marks visible.</span><span>fountain · handwriting to font</span></footer>';
+    h += '<div class="foot" style="top:' + (P.height - 13.6) + 'mm"><span>Photograph it flat, in daylight, with all four rings in view.</span>' +
+      (pi === 0 ? '<span class="name">Name your font <i></i></span>' : '<span>Then hand both photos to your agent with the Fountain skill.</span>') + '</div>';
     page.innerHTML = h;
     sheet.appendChild(page);
   });

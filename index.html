@@ -7,174 +7,175 @@
 <meta name="description" content="Print a sheet, write it out with any pen, and hand the photo to your AI agent. Fountain turns your own handwriting into a real font file.">
 <meta property="og:title" content="Fountain · turn your handwriting into a real font">
 <meta property="og:description" content="One sheet. One pen. Every letter you have ever written, now typeable.">
-<meta name="theme-color" content="#f8f5ee">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23f8f5ee'/%3E%3Cpath d='M32 8 C41 20 46 29 46 37 L32 56 L18 37 C18 29 23 20 32 8 Z' fill='%23405a7a'/%3E%3Ccircle cx='32' cy='37' r='3.2' fill='%23f8f5ee'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c24c9'/%3E%3Cpath d='M32 56 L17 27 C17 18 22 12 24 8 H40 C42 12 47 18 47 27 Z' fill='%23fff'/%3E%3Cpath d='M32 56 V31' stroke='%231c24c9' stroke-width='2.5'/%3E%3Ccircle cx='32' cy='28' r='4' fill='%23ff5747'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/VinitHandNatural-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/spectral-300-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/familjen-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add("js")</script>
+<script defer src="data/glyphs.js"></script>
+<script defer src="vendor/gsap.min.js"></script>
+<script defer src="vendor/ScrollTrigger.min.js"></script>
+<script defer src="vendor/three.min.js"></script>
+<script defer src="pen.js"></script>
+<script defer src="main.js"></script>
 </head>
 <body>
 
-<div class="bleeds" aria-hidden="true">
-  <div class="bleed bleed-1"></div>
-  <div class="bleed bleed-2"></div>
-  <div class="bleed bleed-3"></div>
-  <div class="bleed bleed-4"></div>
-</div>
-<div class="grain" aria-hidden="true"></div>
+<!-- ============ HERO: a pen that writes ============ -->
+<section class="hero" id="top">
+  <canvas id="desk" aria-hidden="true"></canvas>
+  <div class="flat-word hand" id="flat-word" aria-hidden="true">Hello,</div>
 
-<div class="page">
-  <div class="wrap">
+  <header class="masthead">
+    <a class="wordmark hand" href="#top">Fountain</a>
+    <nav aria-label="Sections">
+      <a href="#how">How it works</a>
+      <a href="#font">The font</a>
+      <a href="#kit">The kit</a>
+    </nav>
+  </header>
 
-    <header class="masthead">
-      <a class="wordmark" href="#top">Fountain</a>
-      <nav aria-label="Sections">
-        <a href="#how">How it works</a>
-        <a href="#kit">The kit</a>
-      </nav>
-    </header>
-
-    <main id="top">
-
-      <!-- ============ HERO ============ -->
-      <section class="hero">
-        <h1>Turn your handwriting<br>into a <span class="hand">real font</span>.</h1>
-        <p class="lede">One sheet. One pen. Every letter you have ever written, now typeable.</p>
-        <div class="actions">
-          <a class="btn btn-solid" href="#kit">Download the kit</a>
-          <a class="btn btn-outline" href="#how">See how it works</a>
-        </div>
-      </section>
-
-      <!-- ============ SPECIMEN ============ -->
-      <section class="specimen" aria-labelledby="specimen-label">
-        <div class="specimen-head">
-          <div class="label" id="specimen-label">Specimen — made with Fountain</div>
-          <div class="specimen-hint">Click the line and type your own</div>
-        </div>
-        <div class="specimen-line" id="specimen" contenteditable="true" spellcheck="false"
-             role="textbox" aria-multiline="true" aria-labelledby="specimen-label">The quick brown fox jumps over the lazy dog — 0123456789</div>
-      </section>
-
-      <!-- ============ NOBODY WRITES LIKE YOU ============ -->
-      <section class="statement">
-        <h2 class="reveal">Nobody writes<br>like you write.</h2>
-        <p class="lede reveal">Your slant. Your pressure. The corners you started cutting years ago and never noticed.</p>
-        <div class="cols reveal">
-          <div class="col">
-            <div class="figure tint-blue">a a a</div>
-            <p>Multiple takes on every letter, so no two words repeat exactly.</p>
-          </div>
-          <div class="col">
-            <div class="figure tint-amber">drift</div>
-            <p>Baselines that rise and fall the way a real line of writing does.</p>
-          </div>
-          <div class="col">
-            <div class="figure tint-green">weight</div>
-            <p>The pen you actually use, pressure and all, kept intact.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- ============ HOW ============ -->
-      <section class="steps" id="how">
-        <div class="col reveal">
-          <div class="figure lg tint-blue">01</div>
-          <h3>Print the sheet</h3>
-          <p>Two pages, letter or A4. Every letter, number and mark you need, in labelled boxes.</p>
-        </div>
-        <div class="col reveal">
-          <div class="figure lg tint-amber">02</div>
-          <h3>Write it out</h3>
-          <p>Any pen you like. Write the way you normally write, then photograph or scan the pages.</p>
-        </div>
-        <div class="col reveal">
-          <div class="figure lg tint-green">03</div>
-          <h3>Hand it to your agent</h3>
-          <p>Give it the photos and the Fountain skill. It returns a real font file, spaced and kerned.</p>
-        </div>
-      </section>
-
-      <!-- ============ PEOPLE KEEP THE NOTES ============ -->
-      <section class="notes rule-top">
-        <div class="heading">
-          <h2 class="reveal">People keep the notes<br>that were written.</h2>
-          <p class="lede reveal">Pinned up. Tucked into books. Found again years later. Not for what they said, but for whose hand said it.</p>
-        </div>
-        <div class="cols wide reveal">
-          <div class="col">
-            <div class="figure sm tint-blue">Thank you</div>
-            <p>Sent as an email. Still unmistakably from you.</p>
-          </div>
-          <div class="col">
-            <div class="figure sm tint-amber">For Maya, 2026</div>
-            <p>Dedications and letters, the long things worth keeping.</p>
-          </div>
-          <div class="col">
-            <div class="figure sm tint-green">signed</div>
-            <p>Margins, labels, signatures. Made, not issued.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- ============ CLOSING ============ -->
-      <section class="closing rule-top">
-        <h2 class="reveal">Print it. Write it.<br>Keep it forever.</h2>
-        <p class="lede reveal">Ten minutes at a kitchen table, and your handwriting outlives the paper.</p>
-        <a class="btn btn-solid reveal" href="#kit">Download the kit</a>
-      </section>
-
-      <!-- ============ KIT ============ -->
-      <section class="kit" id="kit">
-        <article class="card reveal">
-          <div class="label">Included — 1 of 2</div>
-          <h2>The printable sheet</h2>
-          <p>Two pages of guided boxes, with corner marks so your agent can straighten the photo. Fill them in, photograph them, you're done.</p>
-          <div class="inset">
-            <div class="sheet-grid" id="sheet-grid" aria-hidden="true"></div>
-          </div>
-          <div class="links">
-            <a class="btn btn-outline btn-mono" href="downloads/fountain-grid-letter.pdf" download>Download sheet (Letter)</a>
-            <a class="btn btn-outline btn-mono" href="downloads/fountain-grid-a4.pdf" download>Download sheet (A4)</a>
-          </div>
-          <p class="specimen-hint">Or <a href="grid/">open it in the browser</a>, and print from there.</p>
-        </article>
-
-        <article class="card reveal">
-          <div class="label">Included — 2 of 2</div>
-          <h2>The Fountain skill</h2>
-          <p>Instructions your agent follows to cut your letters out, vectorise them, normalise the page's distortions, then space, kern and compile a font.</p>
-          <div class="inset tree">
-            <div>handwriting-to-font/</div>
-            <div class="i1">SKILL.md</div>
-            <div class="i1">references/</div>
-            <div class="i2">fountain-grid.md</div>
-            <div class="i2">fountain-grid-layout.json</div>
-          </div>
-          <div class="links">
-            <a class="btn btn-outline btn-mono" href="downloads/handwriting-to-font.skill" download>Download skill (.skill)</a>
-          </div>
-          <div class="inset">
-            <pre>unzip handwriting-to-font.skill -d ~/.claude/skills/
-claude "Here are photos of my Fountain
-sheets. Make me a font."</pre>
-          </div>
-        </article>
-      </section>
-
-    </main>
-
-    <footer class="colophon">
-      <div class="wordmark">Fountain</div>
-      <div class="meta">
-        Works with any AI agent · <a href="https://github.com/vinitjogani/fountain">Source on GitHub</a><br>
-        Set in Vinit Hand Natural, a font made this way from one handwritten sheet.
+  <div class="hero-copy">
+    <h1>Turn your handwriting into a real font.</h1>
+    <div class="hero-side">
+      <p>One sheet. One pen. Every letter you have ever written, now typeable.</p>
+      <div class="hero-actions">
+        <a class="btn solid" href="#kit">Download the kit</a>
+        <form class="try" id="try">
+          <label class="sr" for="word">A word for the pen to write</label>
+          <input id="word" type="text" maxlength="20" placeholder="Type any word" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+          <button type="submit">Write it</button>
+        </form>
       </div>
-    </footer>
-
+      <p class="fine" id="try-note" role="status">The pen writes in Vinit Hand, a font made from one filled-in sheet.</p>
+    </div>
   </div>
-</div>
+</section>
 
-<script src="main.js"></script>
+<main>
+
+<!-- ============ HOW: one sheet, start to finish ============ -->
+<section class="how" id="how">
+  <div class="how-pin">
+    <div class="how-text">
+      <h2>From kitchen table to keyboard</h2>
+      <ol class="steps">
+        <li><h3>Print the sheet</h3><p>Two pages, letter or A4. Every letter, number and mark you need, in labelled boxes.</p></li>
+        <li><h3>Write it out</h3><p>Any pen you like. Write the way you normally write, then photograph or scan the pages.</p></li>
+        <li><h3>Hand it to your agent</h3><p>Give it the photos and the Fountain skill. It returns a real font file, spaced and kerned.</p></li>
+      </ol>
+    </div>
+    <div class="stage" id="stage" aria-hidden="true">
+      <div class="paper" id="paper">
+        <i class="ring"></i><i class="ring"></i><i class="ring"></i><i class="ring"></i>
+        <div class="paper-top"><span class="hand">Fountain</span><span>Letters and numbers</span></div>
+        <div class="boxes" id="boxes"></div>
+      </div>
+      <p class="typed hand" id="typed">Now it types the way you write.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THE FONT: glyph inspector ============ -->
+<section class="font band" id="font">
+  <div class="font-head">
+    <h2>Nobody writes like you&nbsp;write</h2>
+    <p>Your slant. Your pressure. The corners you started cutting years ago and never noticed. All of it survives as curves. Pick a letter and look closely.</p>
+  </div>
+  <div class="inspect">
+    <figure>
+      <svg id="glyph" role="img" aria-label="Outline of the selected letter"></svg>
+      <figcaption id="glyph-info"></figcaption>
+    </figure>
+    <div class="picker" id="picker" role="group" aria-label="Choose a letter"></div>
+  </div>
+  <div class="traits">
+    <div><div class="hand">aaaa</div><p><b>Several takes.</b> Each letter comes in slightly different versions that rotate as you type, so a double l never looks stamped.</p></div>
+    <div><div class="hand">drift</div><p><b>A living baseline.</b> Lines rise and fall a little, the way a real line of writing does.</p></div>
+    <div><div class="hand">weight</div><p><b>Your pen.</b> The one you actually use, pressure and all, kept intact.</p></div>
+  </div>
+</section>
+
+<!-- ============ NOTES ============ -->
+<section class="notes band">
+  <div class="notes-head">
+    <h2>People keep the notes that were written</h2>
+    <p>Pinned up. Tucked into books. Found again years later. Not for what they said, but for whose hand said it.</p>
+  </div>
+  <div class="things">
+    <figure>
+      <div class="thing letter">
+        <div class="envelope"></div>
+        <div class="sheet hand">Thank you<br>for the tomatoes.<br>I made soup.</div>
+      </div>
+      <figcaption>Sent as an email. Still unmistakably from you.</figcaption>
+    </figure>
+    <figure>
+      <div class="thing book">
+        <div class="leaf left"></div>
+        <div class="leaf right hand">For Maya,<br>2026</div>
+      </div>
+      <figcaption>Dedications and letters, the long things worth keeping.</figcaption>
+    </figure>
+    <figure>
+      <div class="thing jar">
+        <div class="lid"></div>
+        <div class="glass"><div class="tag hand">plum jam<br>July</div></div>
+      </div>
+      <figcaption>Margins, labels, signatures. Made, not issued.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ KIT ============ -->
+<section class="kit band" id="kit">
+  <h2>Two files, and any pen you have</h2>
+  <div class="kit-grid">
+    <div class="kit-sheet">
+      <a class="fan" href="grid/" aria-label="Open the printable sheet in the browser">
+        <img src="images/sheet-2.png" alt="Second page of the sheet: punctuation boxes and three ruled lines for a sentence" width="720" height="932" loading="lazy">
+        <img src="images/sheet-1.png" alt="First page of the sheet: a labelled box for every letter and number" width="720" height="932" loading="lazy">
+      </a>
+      <h3>The printable sheet</h3>
+      <p>Two pages of guided boxes, with corner marks so your agent can straighten the photo. Fill them in, photograph them, you're done.</p>
+      <div class="links">
+        <a class="btn solid" href="downloads/fountain-grid-letter.pdf" download>Sheet, US Letter</a>
+        <a class="btn solid" href="downloads/fountain-grid-a4.pdf" download>Sheet, A4</a>
+      </div>
+      <p class="fine">Or <a href="grid/">open it in the browser</a> and print from there.</p>
+    </div>
+    <div class="kit-skill">
+      <h3>The Fountain skill</h3>
+      <p>Instructions your agent follows to cut your letters out, vectorise them, normalise the page's distortions, then space, kern and compile a font.</p>
+      <div class="links"><a class="btn coral" href="downloads/handwriting-to-font.skill" download>Download the skill</a></div>
+      <ul class="tree">
+        <li><b>SKILL.md</b>The whole method, from photo to compiled font</li>
+        <li><b>references/fountain-grid.md</b>How to read a filled-in sheet</li>
+        <li><b>references/fountain-grid-layout.json</b>Where every box sits, to the hundredth of a millimetre</li>
+      </ul>
+      <p class="step">Add it to your agent</p>
+      <div class="code"><pre id="cmd-1">unzip handwriting-to-font.skill -d ~/.claude/skills/</pre><button type="button" data-copy="cmd-1">Copy</button></div>
+      <p class="step">Then ask, with your photos attached</p>
+      <div class="code"><pre id="cmd-2">claude "Here are photos of my Fountain sheets. Make me a font."</pre><button type="button" data-copy="cmd-2">Copy</button></div>
+      <p class="fine">Works with Claude Code, or any agent that reads skills.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ CLOSING ============ -->
+<footer class="closing">
+  <svg class="farewell" id="farewell" role="img" aria-label="Keep it forever."></svg>
+  <div class="closing-row">
+    <div>
+      <p class="big">Ten minutes at a kitchen table, and your handwriting outlives the paper.</p>
+      <a class="btn white" href="#kit">Download the kit</a>
+    </div>
+    <p class="fine">Works with any AI agent. <a href="https://github.com/vinitjogani/fountain">Source on GitHub</a>.<br>Handwriting set in Vinit Hand Natural, a font made this way from one handwritten sheet.</p>
+  </div>
+</footer>
+
 </body>
 </html>

@@ -1,6 +1,7 @@
 // Builds everything in downloads/:
 //   fountain-grid-letter.pdf, fountain-grid-a4.pdf  (rendered from grid/index.html)
 //   fountain-grid-layout.json                        (from grid/layout.js)
+//   ../images/sheet-1.png, sheet-2.png               (previews for the landing page)
 //   handwriting-to-font.skill                        (zip of skill/handwriting-to-font)
 // Run: npm run build
 import { createRequire } from "node:module";
@@ -42,4 +43,13 @@ for (const [size, format] of [["letter", "Letter"], ["a4", "A4"]]) {
     margin: { top: 0, right: 0, bottom: 0, left: 0 }, preferCSSPageSize: true });
   console.log(`wrote fountain-grid-${size}.pdf`);
 }
+// Previews for the landing page, straight from the same page the PDFs come from.
+mkdirSync(resolve(root, "images"), { recursive: true });
+const preview = await browser.newPage({ viewport: { width: 1000, height: 1200 }, deviceScaleFactor: 1.25 });
+await preview.goto(pathToFileURL(resolve(root, "grid/index.html")).href, { waitUntil: "networkidle" });
+await preview.evaluate(() => document.fonts.ready);
+await preview.addStyleTag({ content: ".toolbar{display:none!important}.page{box-shadow:none!important}" });
+const pages = await preview.locator(".page").all();
+for (let i = 0; i < pages.length; i++) await pages[i].screenshot({ path: resolve(root, `images/sheet-${i + 1}.png`) });
+console.log("wrote images/sheet-*.png");
 await browser.close();

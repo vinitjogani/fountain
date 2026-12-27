@@ -1,14 +1,20 @@
 {
   "name": "fountain",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "Turn your own handwriting into a font. A printable sheet, a skill for your AI agent, and a wholesome little landing page.",
+  "description": "Turn your own handwriting into a font. A printable sheet, a skill for your AI agent, and a landing page with a pen that writes.",
   "scripts": {
     "dev": "npx --yes http-server . -p 4173 -c-1 -o",
     "build": "node scripts/build-downloads.mjs",
+    "glyphs": "python3 scripts/build-glyphs.py",
+    "vendor": "node scripts/vendor.mjs",
     "screenshots": "node scripts/screenshots.mjs"
   },
   "devDependencies": {
-    "playwright": "^1.56.1"
+    "@fontsource-variable/familjen-grotesk": "^5.2.0",
+    "esbuild": "^0.25.0",
+    "gsap": "3.15.1",
+    "playwright": "^1.56.1",
+    "three": "0.188.0"
   }
 }

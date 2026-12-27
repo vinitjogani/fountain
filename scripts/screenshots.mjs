@@ -24,7 +24,7 @@ const server = createServer((req, res) => {
 });
 await new Promise((r) => server.listen(0, "127.0.0.1", r));
 const base = `http://127.0.0.1:${server.address().port}/`;
-const browser = await chromium.launch();
+const browser = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
 const shots = [
   ["grid/index.html?size=letter", "sheet", { width: 900, height: 1200 }],
   ["index.html", "site-desktop", { width: 1440, height: 900 }],
