@@ -1,5 +1,7 @@
 # Fountain
 
+**[fountain.vj.ms](https://fountain.vj.ms)**
+
 Turn your handwriting into a real font. Print a sheet, write it out with any pen,
 photograph it, and hand the photo to your AI agent.
 
@@ -51,6 +53,11 @@ npm run vendor     # vendor/, after bumping three or gsap
 `grid/layout.js` is the single source of truth for the sheet: the printable page, the JSON
 manifest and the skill's `references/fountain-grid.md` all follow it. It also publishes the
 exact position of every box in millimetres, per paper size, under `geometry`.
+
+## Deploy
+
+Dokploy builds `docker-compose.yml` (nginx serving the static files) on every push to `main`.
+A new top-level file or folder has to be added to the `Dockerfile` to be served.
 
 ## Layout
 
