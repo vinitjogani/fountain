@@ -121,9 +121,36 @@
       <figcaption>Dedications and letters, the long things worth keeping.</figcaption>
     </figure>
     <figure>
-      <div class="thing jar">
-        <div class="lid"></div>
-        <div class="glass"><div class="tag hand">plum jam<br>July</div></div>
+      <div class="thing">
+        <svg class="jar" viewBox="0 0 400 400" role="img" aria-label="A jar of jam with a handwritten label: plum jam, July">
+          <defs>
+            <linearGradient id="jam" x1="0" x2="1"><stop offset="0" stop-color="#7a1c5c"/><stop offset=".45" stop-color="#5e1250"/><stop offset="1" stop-color="#380a3c"/></linearGradient>
+            <linearGradient id="lid" x1="0" x2="1"><stop offset="0" stop-color="#3a43e6"/><stop offset=".4" stop-color="#1c24c9"/><stop offset="1" stop-color="#10156f"/></linearGradient>
+            <linearGradient id="tag" x1="0" x2="1"><stop offset="0" stop-color="#f1f2fa"/><stop offset=".25" stop-color="#fff"/><stop offset=".7" stop-color="#fff"/><stop offset="1" stop-color="#d5d8ea"/></linearGradient>
+            <radialGradient id="floor"><stop offset="0" stop-color="#6e0a1e" stop-opacity=".55"/><stop offset="1" stop-color="#6e0a1e" stop-opacity="0"/></radialGradient>
+            <clipPath id="body"><path d="M112 92C112 112 74 116 74 154V346C74 372 124 384 200 384S326 372 326 346V154C326 116 288 112 288 92Z"/></clipPath>
+          </defs>
+          <ellipse cx="212" cy="374" rx="168" ry="22" fill="url(#floor)"/>
+          <!-- glass, then the jam sitting inside it -->
+          <path d="M112 92C112 112 74 116 74 154V346C74 372 124 384 200 384S326 372 326 346V154C326 116 288 112 288 92Z" fill="#ffd9d4"/>
+          <path d="M84 158C84 148 87 141 92 136Q200 154 308 136C313 141 316 148 316 158V342C316 363 268 373 200 373S84 363 84 342Z" fill="url(#jam)"/>
+          <path d="M92 136Q200 118 308 136Q200 154 92 136Z" fill="#9a3377"/>
+          <!-- label, wrapped round the front -->
+          <g clip-path="url(#body)">
+            <path d="M74 188Q200 206 326 188V312Q200 330 74 312Z" fill="url(#tag)"/>
+            <path d="M74 197Q200 215 326 197M74 303Q200 321 326 303" fill="none" stroke="#1c24c9" stroke-width="2"/>
+            <path d="M296 100C300 120 326 118 326 154V346C326 366 300 376 262 381C292 366 304 350 304 326V160C304 134 292 122 296 100Z" fill="#2a0a3a" opacity=".16"/>
+          </g>
+          <text class="hand" x="200" y="252" font-size="40" text-anchor="middle" fill="#1c24c9">plum jam</text>
+          <text class="hand" x="200" y="289" font-size="31" text-anchor="middle" fill="#1c24c9">July</text>
+          <!-- one window reflection -->
+          <path d="M98 160C98 150 101 146 108 143V183L98 181Z M98 325L108 327V352C101 349 98 346 98 340Z" fill="#fff" opacity=".6"/>
+          <!-- lid -->
+          <path d="M100 42V84Q100 100 200 100T300 84V42Z" fill="url(#lid)"/>
+          <path d="M100 72Q100 88 200 88T300 72" fill="none" stroke="#0c0f4a" stroke-opacity=".45" stroke-width="2"/>
+          <ellipse cx="200" cy="42" rx="100" ry="16" fill="#4b54ee"/>
+          <ellipse cx="200" cy="42" rx="86" ry="12.5" fill="#2f38dc"/>
+        </svg>
       </div>
       <figcaption>Margins, labels, signatures. Made, not issued.</figcaption>
     </figure>

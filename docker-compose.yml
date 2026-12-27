@@ -5,3 +5,10 @@ services:
     restart: unless-stopped
     expose:
       - "80"
+
+# An explicit subnet, because the host's automatic address pools are used up.
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 10.231.119.0/28
